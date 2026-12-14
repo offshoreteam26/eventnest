@@ -155,6 +155,9 @@ section>.rv,.hero>.arch{max-width:580px}
 .dr .arc{inset:8% 14% 6%}
 }
 @media (max-height:520px){.med{padding:8px 12px;scale:.72}.rg{scale:.7}}
+/* venue buttons: stack neatly on all screens */
+.sun .btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(300px,86%);margin:8px auto;white-space:nowrap;text-align:center}
+.sun .btn+.btn{margin-top:10px}
 </style>
 </head>
 <body class="lock">
@@ -262,5 +265,7 @@ function ok(){local.unshift(w);draw(local);st.textContent="Jazakallah khair! You
 WU.then(function(u){if(!u){ok();return}return fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"wish",code:ED.code,name:w.name,msg:w.msg})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;ok()})}).catch(function(){st.textContent="Could not send right now. Please try again."})};
 })();
 </script>
+<script>/* hide the platform's floating Back button on this invite */
+(function(){function h(){document.querySelectorAll('a,button,div').forEach(function(e){var t=(e.textContent||'').replace(/[^A-Za-z]/g,'').toLowerCase();if(t==='back'&&e.children.length<4){var c=getComputedStyle(e);if(c.position==='fixed'||c.position==='absolute'){e.style.display='none'}}})}h();new MutationObserver(h).observe(document.documentElement,{childList:true,subtree:true});setTimeout(h,1500)})();</script>
 </body>
 </html>
