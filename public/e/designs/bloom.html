@@ -162,6 +162,22 @@ section>.rv,.hero>.arch{max-width:580px}
 .rp img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 40%;border-radius:143px 143px 12px 12px}
 .gm{width:min(340px,92%);aspect-ratio:4/3;margin:12px auto 14px;border:3px solid var(--gold);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(193,154,59,.3)}
 .gm iframe{display:block;width:100%;height:100%;border:0}
+.feat{padding:34px 0;display:flex;justify-content:center}
+.fc{position:relative;width:min(350px,92vw);margin:0 auto;border:3px solid #c19a3b;border-radius:22px;overflow:hidden;background:#f6dfe3;box-shadow:0 0 0 5px rgba(193,154,59,.25),0 18px 46px rgba(163,39,79,.35);container-type:inline-size;animation:fg 3.6s ease-in-out infinite}
+.fc img{display:block;width:100%;height:auto}
+.ft{position:absolute;left:22%;right:22%;top:21%;bottom:42%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a2a2f;line-height:1.15}
+.ft span{display:block}
+.f1{font-style:italic;font-size:12px;font-size:3.6cqw;color:#6b4a3a}
+.f2{font-family:'Great Vibes',cursive;font-size:26px;font-size:6.8cqw;color:#8a6a1c;margin:1px 0 4px;white-space:nowrap}
+.f3{font-family:'Great Vibes',cursive;font-size:36px;font-size:9.6cqw;color:#a3274f;line-height:1}
+.f4{font-family:'Great Vibes',cursive;font-size:22px;font-size:6cqw;color:#c19a3b}
+.f5{color:#c19a3b;font-size:14px;font-size:4cqw;margin:4px 0 3px}
+.f6{font-weight:700;font-size:13px;font-size:3.6cqw;color:#5a2638}
+.f7{font-style:italic;font-size:11px;font-size:3.4cqw;color:#6b4a3a;margin-top:6px}
+.fs{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:fsh 4.5s ease-in-out infinite}
+@keyframes fg{0%,100%{box-shadow:0 0 0 5px rgba(193,154,59,.25),0 18px 46px rgba(163,39,79,.3)}50%{box-shadow:0 0 0 7px rgba(193,154,59,.45),0 18px 56px rgba(224,169,58,.55)}}
+@keyframes fsh{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.fc,.fs{animation:none}}
 </style>
 </head>
 <body class="lock">
@@ -196,6 +212,7 @@ section>.rv,.hero>.arch{max-width:580px}
 <section class="blush"><svg class="rz tr" viewBox="0 0 200 200"><use href="#cl"/></svg><svg class="rz bl" viewBox="0 0 200 200"><use href="#cl"/></svg><div class="rv"><svg class="rings" viewBox="0 0 140 84"><circle cx="52" cy="46" r="28"/><circle cx="88" cy="46" r="28"/><path d="M70 4l5 9-5 9-5-9z" fill="#fff" stroke="#c19a3b"/></svg><p class="it">of</p><div class="name">{{ N.a }}</div><div class="dv">♡♡</div><p class="it">with</p><div class="name">{{ N.b }}</div>
 <div class="dv">❦</div><p class="it">Your presence will make our happiness more complete and our celebration more special. Kindly join us in this joyful occasion.</p><div class="rp"><img src="/w/bloom/ring.webp?v=1" alt="Engagement rings" width="360" height="540" loading="lazy" decoding="async"></div></div></section>
 
+<section class="feat"><div class="rv"><div class="fc"><img src="/w/bloom/feature.webp?v=1" alt="Engagement invitation" width="900" height="1352" loading="lazy" decoding="async"><div class="ft"><span class="f1">Assalamu Alaikum</span><span class="f2">{{ N.kind }} Ceremony</span><span class="f3">{{ N.a }}</span><span class="f4">&amp;</span><span class="f3">{{ N.b }}</span><span class="f5">❦</span><span class="f6">{{ C.long }}</span><span class="f6">{{ C.time }}</span></div><i class="fs"></i></div></div></section>
 <section class="deep"><div class="rv" style="width:100%"><h2>Save the Date</h2>
 <div class="box"><span class="ic">📅</span>Date<span class="val">{{ C.long }}</span>{{ C.weekday }}</div>
 <div class="box"><span class="ic">🕐</span>Timing<span class="val">{{ C.time }}</span></div>
