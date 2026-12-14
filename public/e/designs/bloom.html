@@ -160,6 +160,8 @@ section>.rv,.hero>.arch{max-width:580px}
 .sun .btn+.btn{margin-top:10px}
 .rp{width:min(300px,82%);margin:22px auto 6px;padding:7px;border:2px solid var(--gold);border-radius:150px 150px 18px 18px;background:var(--card);box-shadow:0 10px 30px rgba(193,154,59,.3)}
 .rp img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 40%;border-radius:143px 143px 12px 12px}
+.gm{width:min(340px,92%);aspect-ratio:4/3;margin:12px auto 14px;border:3px solid var(--gold);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(193,154,59,.3)}
+.gm iframe{display:block;width:100%;height:100%;border:0}
 </style>
 </head>
 <body class="lock">
@@ -202,7 +204,7 @@ section>.rv,.hero>.arch{max-width:580px}
 <a class="btn" target="_blank" rel="noopener" href="{{ v.calendar }}">Add to Calendar</a></div></section>
 
 <section class="sun"><div class="rv" style="width:100%"><h2>Find the Venue</h2>
-<a class="mapc" target="_blank" rel="noopener" href="{{ v.maps }}"><svg viewBox="0 0 320 230" role="img" aria-label="Map showing {{ v.venue_name }}"><rect width="320" height="230" fill="#eaf4dc"/><rect x="18" y="128" width="84" height="72" rx="10" fill="#bfe3a8"/><ellipse cx="275" cy="195" rx="60" ry="28" fill="#a9dcf0"/><g fill="#f5ead2"><rect x="20" y="14" width="70" height="58" rx="6"/><rect x="126" y="14" width="84" height="58" rx="6"/><rect x="248" y="14" width="58" height="58" rx="6"/><rect x="126" y="108" width="84" height="50" rx="6"/><rect x="248" y="108" width="58" height="50" rx="6"/></g><g fill="none" stroke-linecap="round"><g stroke="#f1d79a" stroke-width="18"><path d="M0 90H320M112 0V230M230 0V230"/><path d="M0 188Q160 150 320 202"/></g><g stroke="#fff" stroke-width="14"><path d="M0 90H320M112 0V230M230 0V230"/><path d="M0 188Q160 150 320 202"/></g></g><g font-family="sans-serif" font-size="10" fill="#7a6a4a"></g><circle class="pul" cx="230" cy="90" r="20" fill="#d81b60"/><ellipse cx="230" cy="91" rx="9" ry="3.5" fill="rgba(0,0,0,.3)"/><g class="pin" transform="translate(230 90)"><path d="M0 0C-14-18-22-28-22-42a22 22 0 1 1 44 0C22-28 14-18 0 0z" fill="#d81b60" stroke="#fff" stroke-width="3"/><circle cy="-42" r="9" fill="#fff"/></g></svg><span class="chip">📍 Tap to open in Google Maps</span></a>
+<div class="gm"><iframe id="gmap" title="Venue location on Google Maps" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" data-q="{{ v.venue_name }}, {{ v.venue_addr }}" data-code="{{ v.code }}"></iframe></div>
 <span class="val" style="color:var(--rose)">{{ v.venue_name }}</span><p class="it" style="margin:2px 0 12px">{{ v.venue_addr }}</p>
 <a class="btn" target="_blank" rel="noopener" href="{{ v.maps }}">Get Directions 🧭</a><a class="btn" target="_blank" rel="noopener" href="{{ v.maps }}">Open Google Maps</a><a class="btn" id="wl2" target="_blank" rel="noopener">Share Location</a></div></section>
 <section class="emer"><div class="rv"><h2>Counting the Moments</h2><div class="cd" id="cd"></div></div></section>
@@ -269,5 +271,7 @@ WU.then(function(u){if(!u){ok();return}return fetch(u,{method:"POST",headers:{"C
 </script>
 <script>/* hide the platform's floating Back button on this invite */
 (function(){function h(){document.querySelectorAll('a,button,div').forEach(function(e){var t=(e.textContent||'').replace(/[^A-Za-z]/g,'').toLowerCase();if(t==='back'&&e.children.length<4){var c=getComputedStyle(e);if(c.position==='fixed'||c.position==='absolute'){e.style.display='none'}}})}h();new MutationObserver(h).observe(document.documentElement,{childList:true,subtree:true});setTimeout(h,1500)})();</script>
+<script>/* real Google Map for the venue */
+(function(){var f=document.getElementById('gmap');if(!f)return;var pin={TAS1220:'14.6822893,77.5610793'};var q=pin[f.dataset.code]||f.dataset.q;f.src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&z=16&output=embed'})();</script>
 </body>
 </html>
