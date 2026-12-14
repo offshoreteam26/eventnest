@@ -244,7 +244,7 @@ function phrase(){var t=ctx.currentTime+.1,tot=0;P.forEach(function(n){var d=n[1
 for(var k=0;k<tot;k+=B*4){tone(SA/2,t+k,B*4,.12,"sine");tone(SA*.75,t+k+B*2,B*3,.08,"sine")}
 timer=setTimeout(phrase,(tot+1.2)*1000)}
 var au=null;
-function start(){try{au=new Audio("/w/bloom/music.mp3?v=1");au.loop=true;au.volume=.7;au.play().catch(function(){});playing=true;mus.style.display="block"}catch(e){}}
+function start(){try{au=new Audio("/w/bloom/music.mp3?v=2");au.loop=true;au.volume=.7;au.play().catch(function(){});playing=true;mus.style.display="block"}catch(e){}}
 mus.onclick=function(){if(!au)return;if(playing){au.pause();playing=false;mus.textContent="\ud83d\udd07"}else{au.play();playing=true;mus.textContent="\ud83d\udd0a"}};
 document.getElementById("seal").onclick=function(){document.getElementById("ev").classList.add("open");document.getElementById("env").classList.add("ro");start();burst(innerWidth/2,innerHeight/2,170);petals();setTimeout(function(){burst(innerWidth*.25,innerHeight*.35,90);burst(innerWidth*.75,innerHeight*.3,90)},450);setTimeout(function(){document.getElementById("env").classList.add("go");document.body.classList.remove("lock")},2400)};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.2});
