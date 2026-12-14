@@ -10,7 +10,7 @@
  * The Google Sheet address is read from public/js/config.js, so it stays in one place.
  * ===================================================================== */
 const ROBOTS = /facebookexternalhit|facebookcatalog|meta-externalagent|WhatsApp|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|SkypeUriPreview|Pinterest|redditbot|Applebot|Googlebot|bingbot|Embedly|iframely|vkShare|Viber|Snapchat|Line\//i;
-const DESIGNS = ['classic', 'lace', 'garden', 'indian', 'birthday', 'carnival', 'flight'];
+const DESIGNS = ['classic', 'lace', 'garden', 'indian', 'birthday', 'carnival', 'flight', 'engagement', 'royal', 'bloom'];
 const FOR_STYLE = { party: 'birthday', festival: 'indian', toran: 'indian', mandala: 'indian', floral: 'lace', classic: 'lace', goldwash: 'lace', arch: 'garden', peach: 'garden' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -57,6 +57,9 @@ export default async function invitePreview(request, context) {
     if (design === 'flight') {                       // boarding-pass birthday
       title = `✈️ Boarding Pass: ${v.title || 'Birthday'}`;
       description = `You're invited!${when ? ' ' + when + '.' : ''} Tap to check in & send your birthday wishes 🎉`;
+    } else if (design === 'engagement' || design === 'royal' || design === 'bloom') {            // engagement / nikah
+      title = `🌹 You're invited: ${v.title || 'Our celebration'}`;
+      description = `With great joy, we invite you${when ? ': ' + when + '.' : '.'} Open your invitation & send your duas and wishes 🤍`;
     } else if (design === 'carnival') {              // carnival birthday
       title = `🎪 You're invited: ${v.title || 'Birthday'}`;
       description = `Join us${when ? ': ' + when + '.' : '.'} Open your invitation & send your birthday wishes 💕`;

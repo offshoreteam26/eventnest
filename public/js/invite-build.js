@@ -9,7 +9,7 @@
  * dress_code and rsvp_by. Anything left empty keeps the design's own default text.
  * ===================================================================== */
 
-export const DESIGNS = Object.freeze(['classic', 'lace', 'garden', 'indian', 'birthday', 'carnival', 'flight']);
+export const DESIGNS = Object.freeze(['classic', 'lace', 'garden', 'indian', 'birthday', 'carnival', 'flight', 'engagement', 'royal', 'bloom']);
 
 /** Which design a card style suggests when the host didn't pick one (Events tab → web_design). */
 const DESIGN_FOR_STYLE = Object.freeze({
@@ -195,6 +195,24 @@ function flight(v, x = {}) {
   return { H, C };
 }
 
+/* ---------- engagement (Noor Gate: engagement / nikah / walima; Events tab -> web_design = engagement) ---------- */
+const OCCASION = /\b(engagement|nikah|walima|reception|wedding|marriage)\b(\s+(?:ceremony|celebration|function))?/ig;
+const TITLES = /^(shaik|shaikh|sheikh|syed|sayyed|sk|md|mohd|mohammed|mohammad|muhammad|mr|mrs|miss|ms|dr)\.?$/i;
+const initial = n => { const w = String(n || '').trim().split(/\s+/).filter(Boolean); return ((w.length > 1 && TITLES.test(w[0]) ? w[1] : w[0]) || '')[0] || ''; };
+function engagement(v, x = {}) {
+  const { C } = carnival(v, x);
+  const raw = clean(x.names || v.title, 120);
+  const KINDS = { engagement: 'Engagement Ceremony', nikah: 'Nikah Ceremony', walima: 'Walima Reception', reception: 'Reception', wedding: 'Wedding Ceremony', marriage: 'Wedding Ceremony' };
+  const km = new RegExp(OCCASION.source, 'i').exec(raw + ' ' + (x.event_type || ''));
+  const body = raw.replace(OCCASION, '').replace(/^\s*(of|for)\s+/i, '').replace(/\s*[-–—:]\s*$/, '').trim();
+  const m = /\s*(?:&|\+|\band\b|\bweds\b|\bwith\b)\s*/i.exec(body);
+  const intro = clean(x.intro, 60);
+  const a = (m ? body.slice(0, m.index) : body).trim(), b = m ? body.slice(m.index + m[0].length).trim() : '';
+  const mono = /^\s*(\S)\s*[&+]\s*(\S)\s*$/.exec(clean(x.tagline, 20));   // Events tab -> tagline = "T & A" sets the monogram
+  return { C, N: { a, b, ia: (mono ? mono[1] : initial(a)).toUpperCase(), ib: (mono ? mono[2] : initial(b)).toUpperCase(),
+                   kind: km ? KINDS[km[1].toLowerCase()] : 'Celebration', g1: intro || 'Assalamu Alaikum', g2: intro ? '' : 'Wa Rahmatullahi Wa Barakatuh' } };
+}
+
 /** The template context for one design: { v, L } / { v, G } / { v, L, H }. */
 export function contextFor(design, v, x = {}) {
   switch (design) {
@@ -204,6 +222,9 @@ export function contextFor(design, v, x = {}) {
     case 'birthday': return { v, ...birthday(v, x) };
     case 'carnival': return { v, ...carnival(v, x) };
     case 'flight': return { v, ...flight(v, x) };
+    case 'engagement': return { v, ...engagement(v, x) };
+    case 'royal': return { v, ...engagement(v, x) };
+    case 'bloom': return { v, ...engagement(v, x) };
     default:         return { v };
   }
 }
