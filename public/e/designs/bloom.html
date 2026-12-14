@@ -178,6 +178,13 @@ section>.rv,.hero>.arch{max-width:580px}
 @keyframes fg{0%,100%{box-shadow:0 0 0 5px rgba(193,154,59,.25),0 18px 46px rgba(163,39,79,.3)}50%{box-shadow:0 0 0 7px rgba(193,154,59,.45),0 18px 56px rgba(224,169,58,.55)}}
 @keyframes fsh{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
 @media (prefers-reduced-motion:reduce){.fc,.fs{animation:none}}
+.sh{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);z-index:60;display:flex;flex-direction:column;align-items:center;gap:0;padding:9px 20px 6px;border-radius:30px;background:rgba(163,39,79,.92);color:#fff;border:2px solid #e8c15a;box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 5px rgba(232,193,90,.25);font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:16px;letter-spacing:.4px;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh small{font-size:12px;font-weight:600;opacity:.9;letter-spacing:0}
+.sh i{font-style:normal;font-size:22px;line-height:.8;margin-top:2px;animation:shb 1.1s ease-in-out infinite}
+.sh.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;animation:shp 2.2s ease-in-out infinite}
+@keyframes shb{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+@keyframes shp{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 4px rgba(232,193,90,.25)}50%{box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 10px rgba(232,193,90,.05)}}
+@media (prefers-reduced-motion:reduce){.sh i,.sh.on{animation:none}}
 </style>
 </head>
 <body class="lock">
@@ -290,5 +297,8 @@ WU.then(function(u){if(!u){ok();return}return fetch(u,{method:"POST",headers:{"C
 (function(){function h(){document.querySelectorAll('a,button,div').forEach(function(e){var t=(e.textContent||'').replace(/[^A-Za-z]/g,'').toLowerCase();if(t==='back'&&e.children.length<4){var c=getComputedStyle(e);if(c.position==='fixed'||c.position==='absolute'){e.style.display='none'}}})}h();new MutationObserver(h).observe(document.documentElement,{childList:true,subtree:true});setTimeout(h,1500)})();</script>
 <script>/* real Google Map for the venue */
 (function(){var f=document.getElementById('gmap');if(!f)return;var pin={TAS1220:'14.6822893,77.5610793'};var q=pin[f.dataset.code]||f.dataset.q;f.src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&z=16&output=embed'})();</script>
+<div id="sh" class="sh" role="button" aria-label="Scroll down"><span>Scroll down</span><small lang="te">కిందికి స్క్రోల్ చేయండి</small><i>⌄</i></div>
+<script>/* scroll hint after the doors open */
+(function(){var h=document.getElementById('sh'),sl=document.getElementById('seal');if(!h||!sl)return;var done=false,t;function hide(){done=true;clearTimeout(t);h.classList.remove('on')}sl.addEventListener('click',function(){if(done)return;t=setTimeout(function(){if(!done&&(window.scrollY||document.documentElement.scrollTop)<40)h.classList.add('on')},2600)});addEventListener('scroll',function(){if((window.scrollY||document.documentElement.scrollTop)>40)hide()},{passive:true});h.addEventListener('click',function(){hide();window.scrollBy({top:Math.round(innerHeight*.85),behavior:'smooth'})})})();</script>
 </body>
 </html>
