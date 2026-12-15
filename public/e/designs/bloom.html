@@ -297,7 +297,7 @@ WU.then(function(u){if(!u){ok();return}return fetch(u,{method:"POST",headers:{"C
 (function(){function h(){document.querySelectorAll('a,button,div').forEach(function(e){var t=(e.textContent||'').replace(/[^A-Za-z]/g,'').toLowerCase();if(t==='back'&&e.children.length<4){var c=getComputedStyle(e);if(c.position==='fixed'||c.position==='absolute'){e.style.display='none'}}})}h();new MutationObserver(h).observe(document.documentElement,{childList:true,subtree:true});setTimeout(h,1500)})();</script>
 <script>/* real Google Map for the venue */
 (function(){var f=document.getElementById('gmap');if(!f)return;var pin={TAS1220:'14.6822893,77.5610793'};var q=pin[f.dataset.code]||f.dataset.q;f.src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&z=16&output=embed'})();</script>
-<div id="sh" class="sh" role="button" aria-label="Scroll down"><span>Scroll down</span><small lang="te">కిందికి స్క్రోల్ చేయండి</small><i>⌄</i></div>
+<div id="sh" class="sh" role="button" aria-label="Scroll down"><span>Scroll down</span><i>⌄</i></div>
 <script>/* scroll hint after the doors open */
 (function(){var h=document.getElementById('sh'),sl=document.getElementById('seal');if(!h||!sl)return;var done=false,t;function hide(){done=true;clearTimeout(t);h.classList.remove('on')}sl.addEventListener('click',function(){if(done)return;t=setTimeout(function(){if(!done&&(window.scrollY||document.documentElement.scrollTop)<40)h.classList.add('on')},2600)});addEventListener('scroll',function(){if((window.scrollY||document.documentElement.scrollTop)>40)hide()},{passive:true});h.addEventListener('click',function(){hide();window.scrollBy({top:Math.round(innerHeight*.85),behavior:'smooth'})})})();</script>
 </body>
